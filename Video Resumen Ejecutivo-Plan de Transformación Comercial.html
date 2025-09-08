@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Resumen - Plan de Transformación Comercial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin: 20px 0;
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            background: #000;
+            overflow: hidden;
+        }
+        
+        .video-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            padding: 30px;
+            animation: fadeIn 1s;
+        }
+        
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            color: #fdbb2d;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #fdbb2d;
+        }
+        
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            max-width: 800px;
+            margin-bottom: 15px;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        button {
+            padding: 12px 25px;
+            background: #fdbb2d;
+            color: #1a2a6c;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        
+        button:hover {
+            background: #ffcc44;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #444;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: #fdbb2d;
+            width: 0%;
+            transition: width 0.5s;
+        }
+        
+        .timer {
+            margin-top: 10px;
+            font-size: 1rem;
+            color: #ccc;
+        }
+        
+        .visualization {
+            width: 100%;
+            max-width: 600px;
+            height: 200px;
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .graphic {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 15px;
+            padding: 0 20px;
+        }
+        
+        .bar {
+            width: 50px;
+            background: #fdbb2d;
+            border-radius: 5px 5px 0 0;
+            transition: height 2s;
+        }
+        
+        .icon {
+            font-size: 3rem;
+            margin: 20px 0;
+            color: #fdbb2d;
+        }
+        
+        .kpi {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+        }
+        
+        .kpi-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 150px;
+        }
+        
+        .kpi-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #fdbb2d;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes grow {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .growing-element {
+            animation: grow 2s forwards;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.6rem; }
+            p { font-size: 1rem; }
+            .visualization { height: 150px; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Video Resumen Ejecutivo</h1>
+    <h2>Plan de Transformación Comercial - Distribuciones S.A.</h2>
+    
+    <div class="container">
+        <div class="video-container">
+            <div class="video-content">
+                <!-- Slide 1: Introducción -->
+                <div class="slide active">
+                    <h1>Plan de Transformación Comercial</h1>
+                    <p>Modernizando las estrategias de ventas para competir en el mercado actual</p>
+                    <div class="icon">🚀</div>
+                    <p>Presentado para: Carlos - Gerente de Ventas</p>
+                </div>
+                
+                <!-- Slide 2: Diagnóstico -->
+                <div class="slide">
+                    <h2>Diagnóstico de la Situación</h2>
+                    <div class="visualization">
+                        <div class="graphic">
+                            <div class="bar" style="height: 30%;">2019</div>
+                            <div class="bar" style="height: 45%;">2020</div>
+                            <div class="bar" style="height: 60%;">2021</div>
+                            <div class="bar" style="height: 40%;">2022</div>
+                            <div class="bar" style="height: 35%;">2023</div>
+                        </div>
+                    </div>
+                    <p>Pérdida progresiva de participación de mercado frente a competidores digitalizados</p>
+                </div>
+                
+                <!-- Slide 3: Problemas -->
+                <div class="slide">
+                    <h2>Principales Desafíos</h2>
+                    <div class="kpi">
+                        <div class="kpi-item">
+                            <div class="icon">💻</div>
+                            <p>Resistencia a nuevas tecnologías (CRM)</p>
+                        </div>
+                        <div class="kpi-item">
+                            <div class="icon">📊</div>
+                            <p>Falta de análisis data-driven</p>
+                        </div>
+                    </div>
+                    <div class="kpi">
+                        <div class="kpi-item">
+                            <div class="icon">🌐</div>
+                            <p>Marketing digital insuficiente</p>
+                        </div>
+                        <div class="kpi-item">
+                            <div class="icon">👥</div>
+                            <p>Equipo desmotivado</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 4: Solución -->
+                <div class="slide">
+                    <h2>Nuestro Plan de Transformación</h2>
+                    <div class="visualization">
+                        <div class="graphic">
+                            <div class="bar" style="height: 70%; background-color: #3498db;">CRM</div>
+                            <div class="bar" style="height: 85%; background-color: #2ecc71;">Marketing</div>
+                            <div class="bar" style="height: 65%; background-color: #e74c3c;">Análisis</div>
+                            <div class="bar" style="height: 90%; background-color: #f39c12;">Liderazgo</div>
+                        </div>
+                    </div>
+                    <p>Programa integral de capacitación en 4 pilares fundamentales</p>
+                </div>
+                
+                <!-- Slide 5: Cronograma -->
+                <div class="slide">
+                    <h2>Cronograma de Implementación</h2>
+                    <div class="visualization">
+                        <div style="display: flex; width: 100%; height: 30px; margin: 10px 0;">
+                            <div style="flex: 1; background: #3498db; margin: 0 2px; border-radius: 5px;"></div>
+                            <div style="flex: 1; background: #2ecc71; margin: 0 2px; border-radius: 5px;"></div>
+                            <div style="flex: 1; background: #e74c3c; margin: 0 2px; border-radius: 5px;"></div>
+                            <div style="flex: 2; background: #f39c12; margin: 0 2px; border-radius: 5px;"></div>
+                        </div>
+                    </div>
+                    <p>Fases progresivas con evaluaciones mensuales y ajustes continuos</p>
+                    <div class="kpi">
+                        <div class="kpi-item">
+                            <div class="kpi-value">90 días</div>
+                            <p>Primeros resultados</p>
+                        </div>
+                        <div class="kpi-item">
+                            <div class="kpi-value">180 días</div>
+                            <p>Transformación completa</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 6: Resultados Esperados -->
+                <div class="slide">
+                    <h2>Resultados Esperados</h2>
+                    <div class="kpi">
+                        <div class="kpi-item">
+                            <div class="kpi-value">+25%</div>
+                            <p>Eficiencia en ventas</p>
+                        </div>
+                        <div class="kpi-item">
+                            <div class="kpi-value">+15%</div>
+                            <p>Participación de mercado</p>
+                        </div>
+                        <div class="kpi-item">
+                            <div class="kpi-value">-30%</div>
+                            <p>Tiempo de gestión</p>
+                        </div>
+                    </div>
+                    <p>Recuperación del posicionamiento competitivo y crecimiento sostenido</p>
+                </div>
+                
+                <!-- Slide 7: Llamado a la acción -->
+                <div class="slide">
+                    <h1>El momento de actuar es ahora</h1>
+                    <div class="icon">💪</div>
+                    <p>Iniciemos juntos este proceso de transformación para asegurar el futuro de Distribuciones S.A.</p>
+                    <div class="kpi">
+                        <div class="kpi-item">
+                            <div class="kpi-value">#</div>
+                            <p>Juntos por el crecimiento</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+        
+        <div class="controls">
+            <button id="prev">Anterior</button>
+            <button id="play-pause">Pausa</button>
+            <button id="next">Siguiente</button>
+        </div>
+        
+        <div class="timer" id="timer">Tiempo: 0:00 / 3:00</div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            const progressBar = document.getElementById('progress');
+            const playPauseBtn = document.getElementById('play-pause');
+            const prevBtn = document.getElementById('prev');
+            const nextBtn = document.getElementById('next');
+            const timer = document.getElementById('timer');
+            
+            let currentSlide = 0;
+            let isPlaying = true;
+            let timeElapsed = 0;
+            let totalTime = 180; // 3 minutes in seconds
+            let interval;
+            
+            // Initialize slides
+            function showSlide(n) {
+                slides.forEach(slide => slide.classList.remove('active'));
+                slides[n].classList.add('active');
+                currentSlide = n;
+                updateProgressBar();
+            }
+            
+            // Update progress bar
+            function updateProgressBar() {
+                const progress = ((currentSlide + 1) / slides.length) * 100;
+                progressBar.style.width = progress + '%';
+            }
+            
+            // Update timer
+            function updateTimer() {
+                if (isPlaying) {
+                    timeElapsed++;
+                    const minutes = Math.floor(timeElapsed / 60);
+                    const seconds = timeElapsed % 60;
+                    timer.textContent = `Tiempo: ${minutes}:${seconds < 10 ? '0' : ''}${seconds} / 3:00`;
+                    
+                    // Auto-advance slides based on time
+                    const slideTime = totalTime / slides.length;
+                    const targetSlide = Math.floor(timeElapsed / slideTime);
+                    if (targetSlide !== currentSlide && targetSlide < slides.length) {
+                        showSlide(targetSlide);
+                    }
+                    
+                    // End of video
+                    if (timeElapsed >= totalTime) {
+                        clearInterval(interval);
+                        isPlaying = false;
+                        playPauseBtn.textContent = 'Repetir';
+                    }
+                }
+            }
+            
+            // Start timer
+            function startTimer() {
+                if (timeElapsed >= totalTime) {
+                    timeElapsed = 0;
+                    showSlide(0);
+                }
+                
+                interval = setInterval(updateTimer, 1000);
+                isPlaying = true;
+                playPauseBtn.textContent = 'Pausa';
+            }
+            
+            // Pause timer
+            function pauseTimer() {
+                clearInterval(interval);
+                isPlaying = false;
+                playPauseBtn.textContent = 'Reproducir';
+            }
+            
+            // Event listeners
+            playPauseBtn.addEventListener('click', function() {
+                if (timeElapsed >= totalTime) {
+                    timeElapsed = 0;
+                    showSlide(0);
+                    startTimer();
+                } else if (isPlaying) {
+                    pauseTimer();
+                } else {
+                    startTimer();
+                }
+            });
+            
+            nextBtn.addEventListener('click', function() {
+                pauseTimer();
+                if (currentSlide < slides.length - 1) {
+                    showSlide(currentSlide + 1);
+                    timeElapsed = Math.floor((currentSlide + 1) * (totalTime / slides.length));
+                    updateTimer();
+                }
+            });
+            
+            prevBtn.addEventListener('click', function() {
+                pauseTimer();
+                if (currentSlide > 0) {
+                    showSlide(currentSlide - 1);
+                    timeElapsed = Math.floor(currentSlide * (totalTime / slides.length));
+                    updateTimer();
+                }
+            });
+            
+            // Initialize
+            showSlide(0);
+            startTimer();
+        });
+    </script>
+</body>
+</html>
